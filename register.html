@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js"></script>
+</head>
+<body style="min-height:100vh;background:linear-gradient(to bottom right,#f0f9ff,#e0f2fe);padding:40px 20px;">
+  <div class="card" style="max-width:600px;margin:0 auto;">
+    <h1 style="text-align:center;font-size:32px;font-weight:bold;margin-bottom:10px;">Create Account</h1>
+    <p style="text-align:center;color:#64748b;margin-bottom:30px;">Step 1 of 2</p>
+
+    <div style="height:8px;background:#e2e8f0;border-radius:9999px;margin-bottom:40px;">
+      <div id="progress" style="height:100%;width:50%;background:#2563eb;border-radius:9999px;"></div>
+    </div>
+
+    <div id="step1">
+      <input id="fullName" class="input" style="margin-bottom:16px;" placeholder="Full Name">
+      <input id="regEmail" type="email" class="input" style="margin-bottom:16px;" placeholder="Email">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:30px;">
+        <input id="regPassword" type="password" class="input" placeholder="Password">
+        <input id="confirmPass" type="password" class="input" placeholder="Confirm Password">
+      </div>
+      <button onclick="nextStep()" class="btn btn-primary" style="width:100%;padding:18px;font-size:18px;">Next →</button>
+    </div>
+
+    <div id="step2" class="hidden">
+      <button onclick="prevStep()" class="btn" style="background:#e2e8f0;margin-bottom:16px;">← Back</button>
+      <button onclick="completeRegister()" class="btn btn-success" style="width:100%;padding:18px;font-size:18px;">Complete Registration</button>
+    </div>
+  </div>
+
+  <script>
+  function completeRegister() {
+    const name = document.getElementById("fullName").value.trim();
+    const email = document.getElementById("regEmail").value.trim();
+    const password = document.getElementById("regPassword").value.trim();
+    const role = "employee";   // You can add role selection later
+
+    if (!name || !email || !password) {
+      alert("Please fill all fields");
+      return;
+    }
+
+    registerUser(name, email, password, role);
+  }
+</script>
+</body>
+</html>
